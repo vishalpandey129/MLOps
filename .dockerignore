@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.dvc
+.pytest_cache
+__pycache__
+*.pyc
+.DS_Store
+data/
+mlruns/
+mlartifacts/
+mlflow.db
+tests/
+reports/
+predictions/
+k8s/
+explore.py

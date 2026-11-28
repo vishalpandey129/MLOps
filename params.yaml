@@ -35,3 +35,6 @@ models:
     learning_rate: 0.1
     max_depth: 4
     random_state: 42
+
+serve:
+  model_path: "models/model.joblib"
