@@ -9,6 +9,7 @@ NUMERIC_FEATURES = [
     "feed_kg",
 ]
 CATEGORICAL_FEATURES = ["breed_mix", "village_cluster"]
+GROUP_COL = "village_cluster"
 FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 TARGET = "litres_per_day"
 LEAKING = "litres_paid_in_passbook"

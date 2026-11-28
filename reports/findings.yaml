@@ -33,21 +33,21 @@ tracking:
   experiment_name: milk_collection_v1
   best_run_id: fd80f0673c944b6b9a7270a0e903db71
   registered_model_name: milk_yield_predictor
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
-    cows: null
-    buffaloes: null
-    fodder_price_rs: null
-    temp_c: null
-    vet_visits: null
-    feed_kg: null
-  most_drifted_feature: null
+    cows: 0.0653
+    buffaloes: 0.0363
+    fodder_price_rs: 0.0552
+    temp_c: 0.0649
+    vet_visits: 0.0726
+    feed_kg: 3.9221
+  most_drifted_feature: feed_kg
   mae_by_group:
-    Cluster A: null
-    Cluster B: null
-    Cluster C: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Cluster A: 48.6448
+    Cluster B: 257.5084
+    Cluster C: 52.5487
+  worst_served_group: Cluster B
+  mae_v1_on_check: 84.8103
+  mae_v2_on_check: 58.8641
+  decision: promote

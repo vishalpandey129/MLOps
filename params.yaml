@@ -38,3 +38,11 @@ models:
 
 serve:
   model_path: "models/model.joblib"
+
+monitoring:
+  psi_bins: 10
+  later_train_fraction: 0.7      # first 70% of later.csv (by date) goes into v2
+  min_improvement: 0.15          # promote v2 only if MAE is at least 15% lower
+  retrain_experiment_name: "milk_collection_retrain"
+  v1_model_path: "models/model_v1.joblib"
+  predictions_path: "predictions/holdout_predictions.csv"
