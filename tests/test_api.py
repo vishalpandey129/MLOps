@@ -59,3 +59,9 @@ def test_extra_field_rejected():
     # the leaking column must never be accepted by the service
     r = client.post("/predict", json={**GOOD, "litres_paid_in_passbook": 500.0})
     assert r.status_code == 422
+
+
+def test_root_redirects_to_docs():
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code in (302, 307)
+    assert r.headers["location"] == "/docs"

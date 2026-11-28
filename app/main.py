@@ -6,6 +6,7 @@ import joblib
 import pandas as pd
 import yaml
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.milk.clean import FEATURES, clean_breed_mix
@@ -18,7 +19,16 @@ MODEL_PATH = PARAMS["serve"]["model_path"]
 model = joblib.load(MODEL_PATH)
 logger = get_logger()
 
-app = FastAPI(title="MP199 milk collection API", version="1.0")
+app = FastAPI(
+    title="MP199 milk collection API",
+    version="1.0",
+    description=(
+        "Kochi District Dairy Cooperative: predicts tomorrow's milk collection "
+        "(`litres_per_day`) at a village centre, so the right truck can be booked.\n\n"
+        "Client rules (bad requests get **422**): `cows` must be at least 5, "
+        "`feed_kg` must be at most 5500."
+    ),
+)
 
 
 class MilkRequest(BaseModel):
@@ -26,20 +36,31 @@ class MilkRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     # client rule 2: cows below 5 is always a typing mistake
-    cows: int = Field(..., ge=5)
-    buffaloes: int = Field(..., ge=0)
-    fodder_price_rs: float
-    temp_c: float
-    vet_visits: int = Field(..., ge=0)
+    cows: int = Field(..., ge=5, description="Cows registered at the centre (min 5)",
+                      examples=[120])
+    buffaloes: int = Field(..., ge=0, description="Buffaloes registered", examples=[60])
+    fodder_price_rs: float = Field(..., description="Green fodder price, rupees per kg",
+                                   examples=[22.5])
+    temp_c: float = Field(..., description="Maximum temperature, deg C", examples=[31.0])
+    vet_visits: int = Field(..., ge=0, description="Vet visits this month", examples=[3])
     # client rule 1: feed_kg above 5500 is impossible
-    feed_kg: float = Field(..., le=5500)
-    breed_mix: str
-    village_cluster: str
+    feed_kg: float = Field(..., le=5500, description="Cattle feed sold, kg (max 5500)",
+                           examples=[1800])
+    breed_mix: str = Field(..., description="Main breed: desi, crossbred or mixed",
+                           examples=["desi"])
+    village_cluster: str = Field(..., description="Cluster A, Cluster B or Cluster C",
+                                 examples=["Cluster B"])
 
 
 class MilkResponse(BaseModel):
-    prediction: float
+    prediction: float = Field(..., description="Predicted milk collected, litres")
     unit: str = "litres_per_day"
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    # opening http://localhost:8000 goes straight to the docs page
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
